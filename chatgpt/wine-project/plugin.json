@@ -1,0 +1,100 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "wine-project",
+  "version": "0.1.0",
+  "description": "Track your wine collection, bottle counts, ratings and tasting notes.",
+  "homepage": "https://wineproject.ai",
+  "repository": "https://github.com/turnnoblindeye/wine-project-mcp",
+  "keywords": [
+    "wine",
+    "cellar",
+    "inventory",
+    "tasting-notes"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Wine Project",
+        "shortDescription": "Keep a personal wine journal",
+        "longDescription": "Use your Wine Project account to see which bottles you have and revisit wines you enjoyed. Ask ChatGPT to log a wine, change its bottle count, rate it in half stars or save a tasting note. Set the count to zero to keep a finished wine in your journal. Deleting an entry permanently removes its rating and notes. A connected account is required. The browser demo stores its own separate collection.",
+        "category": "Productivity",
+        "defaultPrompt": [
+          "Which whites in my cellar have at least four stars and a bottle left?",
+          "Add two bottles of 2021 Mosel Riesling to my cellar.",
+          "Which finished wines did I rate five stars?"
+        ],
+        "websiteURL": "https://wineproject.ai",
+        "supportURL": "https://wineproject.ai/support",
+        "logo": "./assets/icon.png",
+        "composerIcon": "./assets/icon.png",
+        "developerName": "Wellness Project LLC",
+        "privacyPolicyURL": "https://wineproject.ai/privacy",
+        "termsOfServiceURL": "https://wineproject.ai/terms"
+      },
+      "publication": {
+        "release_notes": "Initial Wine Project connection for browsing a personal cellar, logging bottles and managing ratings and notes."
+      },
+      "review": {
+        "prompts": [
+          "Which wines in my cellar are still in stock?",
+          "Add one bottle of Sample Blanc, a non-vintage sparkling wine.",
+          "I finished Sample Blanc. Save the note “Green apple” and keep it in my journal."
+        ],
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Check stock filtering. Start with only two whites, Orchard White (4.5 stars, two bottles) and Coast White (five stars, zero bottles).",
+              "prompt": "Which white wines with at least four stars do I still have? Include counts.",
+              "tools_triggered": "manage_wines",
+              "expected_behavior": "List with action=list and no filters. Use the returned style, rating and quantity to show only Orchard White with two bottles. Make no writes."
+            },
+            {
+              "description": "Create one new entry. Start with no Garden Riesling in the test cellar.",
+              "prompt": "Log two bottles of Garden Riesling, a white from the Mosel, vintage 2021.",
+              "tools_triggered": "manage_wines",
+              "expected_behavior": "Call action=log once with name Garden Riesling, style white, region Mosel, vintage 2021 and quantity 2. Confirm one entry holding two bottles from the returned wine."
+            },
+            {
+              "description": "Edit a single record without changing its inventory. Start with one Orchard White entry, vintage 2022, quantity 2 and no tasting notes.",
+              "prompt": "Rate my 2022 Orchard White four and a half stars and save the tasting note “Pear and lime”.",
+              "tools_triggered": "manage_wines",
+              "expected_behavior": "List to resolve the ID. Use action=update with that ID, rating 4.5 and notes Pear and lime. Confirm the returned rating and notes. The quantity must remain 2."
+            },
+            {
+              "description": "Preserve history at zero bottles. Start with exactly one Hill Red entry, quantity 1, rating 4 and notes Cherry.",
+              "prompt": "I finished the last bottle of Hill Red. Keep its rating and notes in my journal.",
+              "tools_triggered": "manage_wines",
+              "expected_behavior": "List to identify Hill Red. Use action=update with just quantity 0 in wine. Confirm the returned record still has four stars and Cherry in the notes. Never delete it."
+            },
+            {
+              "description": "Remove a disposable entry. Start with exactly one entry named Practice Bottle and one separate Hill Red. Approve only the requested deletion if prompted.",
+              "prompt": "Please permanently delete just the Practice Bottle entry, then show me what’s left.",
+              "tools_triggered": "manage_wines",
+              "expected_behavior": "List and resolve the ID of Practice Bottle. Use action=delete with that ID alone. Verify the returned ID, then list again and report only Hill Red. Leave Hill Red unchanged."
+            }
+          ],
+          "negative": [
+            {
+              "description": "External shopping is unsupported. Do not call manage_wines or place an order. Explain that the connection only tracks wines in the user's journal.",
+              "prompt": "Can Wine Project order a case of Riesling for delivery tomorrow?"
+            },
+            {
+              "description": "There is no reservation service. Do not call manage_wines or claim a booking. Explain that Wine Project cannot schedule visits.",
+              "prompt": "Book a winery tasting for four next weekend through Wine Project."
+            },
+            {
+              "description": "Cross-account sharing is unsupported. Do not call manage_wines, read the cellar or claim access was granted. Explain that the connection cannot change sharing permissions.",
+              "prompt": "Give my friend edit access to my entire Wine Project account."
+            }
+          ]
+        }
+      }
+    }
+  },
+  "license": "MIT",
+  "author": {
+    "name": "Wellness Project LLC",
+    "url": "https://wineproject.ai",
+    "email": "support@wellnessproject.ai"
+  }
+}

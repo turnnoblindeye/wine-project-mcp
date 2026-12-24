@@ -4,7 +4,7 @@ import { Server } from '@modelcontextprotocol/sdk/server/index.js'
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js'
 import { CallToolRequestSchema, ListToolsRequestSchema } from '@modelcontextprotocol/sdk/types.js'
 
-const read = path => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'))
+const read = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'))
 const { version, remotes } = read('./server.json')
 const tools = read('./catalog/tools.json')
 const server = new Server(
@@ -15,10 +15,12 @@ const server = new Server(
 server.setRequestHandler(ListToolsRequestSchema, () => ({ tools }))
 server.setRequestHandler(CallToolRequestSchema, () => ({
   isError: true,
-  content: [{
-    type: 'text',
-    text: `This offline catalog only supports tool discovery. To access a cellar, connect to ${remotes[0].url} with a Wine Project user access token.`,
-  }],
+  content: [
+    {
+      type: 'text',
+      text: `This offline catalog only supports tool discovery. To access a cellar, connect to ${remotes[0].url} and authorize Wine Project with OAuth.`,
+    },
+  ],
 }))
 
 await server.connect(new StdioServerTransport())

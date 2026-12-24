@@ -1,16 +1,18 @@
-name: Validate MCP catalog
+name: CI
 on:
   pull_request:
   push:
     branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
   catalog:
+    name: Validate catalog and plugins
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 7
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -21,3 +23,24 @@ jobs:
           cache: npm
       - run: npm ci --ignore-scripts
       - run: npm test
+      - name: Verify the offline ChatGPT draft
+        run: npm run package:chatgpt -- --draft
+      - name: Validate the Claude marketplace and directory plugin
+        env:
+          CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: '1'
+        run: |
+          npm install --prefix "$RUNNER_TEMP/validator" --no-audit --no-fund @anthropic-ai/claude-code@2.1.357
+          claude="$RUNNER_TEMP/validator/node_modules/.bin/claude"
+          "$claude" plugin validate .claude-plugin/marketplace.json --strict
+          "$claude" plugin validate ./plugins/wine-project --profile directory --strict
+      - name: Smoke test the Glama production install
+        run: |
+          npm ci --omit=dev --ignore-scripts
+          node --test scripts/adapter.test.mjs
+
+  release:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: catalog
+    permissions:
+      contents: write
+    uses: ./.github/workflows/release.yml
