@@ -14,7 +14,7 @@ const blocks = [...read('TOOLS.md').matchAll(/```json\n([\s\S]*?)\n```/g)].map((
 )
 const examples = blocks.filter((block) => block.action)
 
-test('the discovery schema describes one tool and all four documented examples', () => {
+test('the discovery schema describes one tool and every documented example', () => {
   assert.deepEqual(
     catalog.map((tool) => tool.name),
     ['manage_wines'],
@@ -23,32 +23,41 @@ test('the discovery schema describes one tool and all four documented examples',
   assert.ok(tool.title.trim() && tool.description.trim())
   assert.deepEqual(tool.inputSchema.required, ['action'])
   assert.deepEqual(tool.annotations, {
+    title: tool.title,
     readOnlyHint: false,
     destructiveHint: true,
     idempotentHint: false,
     openWorldHint: false,
   })
-  const actions = ['list', 'log', 'update', 'delete']
+  const actions = tool.inputSchema.properties.action.enum
+  assert.deepEqual(actions, [
+    'list',
+    'timeline',
+    'log',
+    'record',
+    'update',
+    'edit_event',
+    'delete',
+    'remove_event',
+  ])
   for (const file of ['README.md', 'TOOLS.md']) {
-    const rows = [...read(file).matchAll(/^\| (?:“[^|]+\| )?`(list|log|update|delete)`/gm)]
-    assert.deepEqual(
-      rows.map((match) => match[1]),
-      actions,
-    )
+    const rows = [...read(file).matchAll(/^\| (?:“[^|]+\| )?`([a-z_]+)`(?= [^|]*\|)/gm)]
+    const named = rows.map((match) => match[1]).filter((name) => actions.includes(name))
+    assert.deepEqual(named, actions)
   }
-  assert.deepEqual(tool.inputSchema.properties.action.enum, actions)
   assert.deepEqual(
     examples.map((example) => example.action),
     actions,
   )
-  const validate = addFormats(new Ajv()).compile(tool.inputSchema)
+  const validate = addFormats(new Ajv({ allowUnionTypes: true })).compile(tool.inputSchema)
   for (const args of examples) assert.ok(validate(args), JSON.stringify(validate.errors))
   const [result] = blocks.filter((block) => !block.action)
-  const { id, created_at, updated_at, ...fields } = result.wine
-  assert.equal(id, examples[2].id)
-  assert.ok(Date.parse(created_at) <= Date.parse(updated_at))
-  assert.deepEqual(fields, { producer: '', ...examples[1].wine, ...examples[2].wine })
-  assert.equal(validate({ action: 'list', owner_id: 'someone' }), false)
+  const example = (action) => examples.find((args) => args.action === action)
+  assert.equal(result.id, example('remove_event').id)
+  assert.equal(result.wine.id, example('update').id)
+  for (const [key, value] of Object.entries({ ...example('log').wine, ...example('update').wine }))
+    assert.equal(result.wine[key], value)
+  assert.equal(validate({ action: 'open' }), false)
   assert.equal(validate({ action: 'log', wine: { name: 'Riesling', rating: 3.3 } }), false)
 })
 

@@ -1,6 +1,6 @@
 {
   "name": "wine-project-mcp-catalog",
-  "version": "0.1.0",
+  "version": "0.4.0",
   "private": true,
   "type": "module",
   "description": "Inspect Wine Project's public MCP tool schema over stdio, without connecting to a cellar.",

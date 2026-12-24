@@ -1,6 +1,6 @@
 # Wine Project directory submissions
 
-Use the [Glama guide](./GLAMA_RELEASE.md) for the offline catalog. The Claude and ChatGPT integrations connect to the hosted server. Publishing this repository or a GitHub release does not submit anything for review.
+Use the [Glama guide](./GLAMA_RELEASE.md) for the offline catalog and the hosted connector there. The Claude and ChatGPT integrations connect to the hosted server. Publishing this repository or a GitHub release does not submit anything for review.
 
 ## Verify the hosted service
 
@@ -30,6 +30,17 @@ If discovery fails, configure Wine Project account sign-in, the application orig
 | Documentation | [Public setup and examples](https://github.com/turnnoblindeye/wine-project-mcp#readme) |
 | Policies | [Privacy](https://wineproject.ai/privacy) and [Terms](https://wineproject.ai/terms) |
 | Support | [Wine Project support](https://wineproject.ai/support) and support@wellnessproject.ai |
+
+## MCP registry
+
+The [official registry](https://registry.modelcontextprotocol.io) feeds other directories. It checks ownership at [this address](https://wineproject.ai/.well-known/mcp-registry-auth), so deploy the matching key first. Each version can be published once.
+
+```sh
+mcp-publisher login http --domain wineproject.ai --private-key <ed25519 private key in hex>
+mcp-publisher publish server.json
+```
+
+Never commit the private key.
 
 ## Claude
 
