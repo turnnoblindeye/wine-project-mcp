@@ -3,7 +3,7 @@
   "name": "ai.wineproject/wine-project",
   "title": "Wine Project",
   "description": "Track bottles, rate wines and keep tasting notes in your personal wine cellar.",
-  "version": "0.1.0",
+  "version": "0.4.0",
   "websiteUrl": "https://wineproject.ai",
   "icons": [
     {
@@ -11,6 +11,13 @@
       "mimeType": "image/png",
       "sizes": [
         "512x512"
+      ]
+    },
+    {
+      "src": "https://wineproject.ai/brand/wp-192.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "192x192"
       ]
     }
   ],

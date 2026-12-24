@@ -28,6 +28,15 @@ does not create a Glama listing or publish a Glama release.
 
 ## Hosted connection
 
-For actual cellar access, configure the remote listing with Streamable HTTP at
-`https://wineproject.ai/api/mcp` and user OAuth after [the hosted checks](./SUBMISSION.md)
-pass. Never supply a maintainer token to a shared build.
+The build above cannot open a cellar. The hosted server is a separate **connector** listing, which
+Glama can take from the [MCP registry](https://registry.modelcontextprotocol.io) entry
+`ai.wineproject/wine-project` or from its URL, `https://wineproject.ai/api/mcp`.
+
+1. Run [the hosted checks](./SUBMISSION.md).
+2. Claim the connector while signed in to the Glama account named in
+   [the ownership file](https://wineproject.ai/.well-known/glama.json).
+3. Under **Admin > Test Profile**, set **Authentication Type** to **OAuth 2.0**, authorize it and run
+   **Test Connection**. With **None** the connector shows as unhealthy, because the server requires sign-in.
+
+Glama keeps the token it is given. Authorize it with a dedicated test account in a separate browser
+profile, never with a real cellar. Never supply a maintainer token to a shared build.

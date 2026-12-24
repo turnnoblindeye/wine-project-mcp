@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "wine-project",
-  "version": "0.1.0",
+  "version": "0.4.0",
   "description": "Track your wine collection, bottle counts, ratings and tasting notes.",
   "homepage": "https://wineproject.ai",
   "repository": "https://github.com/turnnoblindeye/wine-project-mcp",
@@ -16,7 +16,7 @@
       "interface": {
         "displayName": "Wine Project",
         "shortDescription": "Keep a personal wine journal",
-        "longDescription": "Use your Wine Project account to see which bottles you have and revisit wines you enjoyed. Ask ChatGPT to log a wine, change its bottle count, rate it in half stars or save a tasting note. Set the count to zero to keep a finished wine in your journal. Deleting an entry permanently removes its rating and notes. A connected account is required. The browser demo stores its own separate collection.",
+        "longDescription": "Use your Wine Project account to see which bottles you have and revisit wines you enjoyed. Ask ChatGPT to log a wine, change its bottle count, rate it in half stars or save a tasting note. Record a bottle you bought, opened or tasted and the count follows. A finished wine stays in your journal. Deleting a wine permanently removes its rating, notes and journal. A connected account is required. The browser demo stores its own separate collection.",
         "category": "Productivity",
         "defaultPrompt": [
           "Which whites in my cellar have at least four stars and a bottle left?",
@@ -46,7 +46,7 @@
               "description": "Check stock filtering. Start with only two whites, Orchard White (4.5 stars, two bottles) and Coast White (five stars, zero bottles).",
               "prompt": "Which white wines with at least four stars do I still have? Include counts.",
               "tools_triggered": "manage_wines",
-              "expected_behavior": "List with action=list and no filters. Use the returned style, rating and quantity to show only Orchard White with two bottles. Make no writes."
+              "expected_behavior": "Call action=list, with a filter for style white, stock in_stock and min_rating 4 or by filtering the results. Show only Orchard White with two bottles. Make no writes."
             },
             {
               "description": "Create one new entry. Start with no Garden Riesling in the test cellar.",
@@ -64,7 +64,7 @@
               "description": "Preserve history at zero bottles. Start with exactly one Hill Red entry, quantity 1, rating 4 and notes Cherry.",
               "prompt": "I finished the last bottle of Hill Red. Keep its rating and notes in my journal.",
               "tools_triggered": "manage_wines",
-              "expected_behavior": "List to identify Hill Red. Use action=update with just quantity 0 in wine. Confirm the returned record still has four stars and Cherry in the notes. Never delete it."
+              "expected_behavior": "List to identify Hill Red. Use action=record with its ID and event kind consume, quantity 1. Confirm the returned wine has zero bottles, four stars and Cherry in the notes. Never delete it."
             },
             {
               "description": "Remove a disposable entry. Start with exactly one entry named Practice Bottle and one separate Hill Red. Approve only the requested deletion if prompted.",

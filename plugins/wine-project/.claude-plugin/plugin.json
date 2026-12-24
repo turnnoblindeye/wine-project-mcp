@@ -1,7 +1,7 @@
 {
   "name": "wine-project",
   "displayName": "Wine Project",
-  "version": "0.1.0",
+  "version": "0.4.0",
   "description": "Browse your personal cellar, log bottles, rate wines and keep tasting notes in Claude.",
   "author": {
     "name": "Wellness Project LLC",
