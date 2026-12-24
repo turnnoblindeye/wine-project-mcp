@@ -1,0 +1,40 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "ai.wineproject/wine-project",
+  "title": "Wine Project",
+  "description": "Track bottles, rate wines and keep tasting notes in your personal wine cellar.",
+  "version": "0.1.0",
+  "websiteUrl": "https://wineproject.ai",
+  "icons": [
+    {
+      "src": "https://wineproject.ai/brand/wp-512.png",
+      "mimeType": "image/png",
+      "sizes": ["512x512"]
+    }
+  ],
+  "repository": {
+    "url": "https://github.com/turnnoblindeye/wine-project-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://wineproject.ai/api/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {access_token}",
+          "isRequired": true,
+          "isSecret": true,
+          "variables": {
+            "access_token": {
+              "description": "Current Wine Project user access token",
+              "isRequired": true,
+              "isSecret": true
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "name": "wine-project-mcp-catalog",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Inspect Wine Project's public MCP tool schema over stdio, without connecting to a cellar.",
+  "homepage": "https://wineproject.ai",
+  "repository": "github:turnnoblindeye/wine-project-mcp",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.3"
+  },
+  "devDependencies": {
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1"
+  }
+}

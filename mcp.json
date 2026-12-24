@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "wine-project": {
+      "type": "http",
+      "url": "https://wineproject.ai/api/mcp",
+      "headers": {
+        "Authorization": "Bearer ${WINE_PROJECT_ACCESS_TOKEN}"
+      }
+    }
+  }
+}
