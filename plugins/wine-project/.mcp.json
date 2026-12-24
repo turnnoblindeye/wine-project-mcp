@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "wine-project": {
+      "type": "http",
+      "url": "https://wineproject.ai/api/mcp"
+    }
+  }
+}
